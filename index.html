@@ -161,8 +161,8 @@ function saveTry(sh,pen){let m=M,b=m.b,k=m.pl[(1-sh.s)*11];if(k.off||(k.x-b.x)*b
 let d=Math.abs(52*dir-b.x),P=.72+cl((k.r-sh.r)*.008,-.2,.2)+cl((d-12)*.035,-.08,.6)-Math.max(0,Math.abs(gy)-GW*.55)*.07;if(sh.r>=93&&k.r<93)P-=.05;if(!sh.s&&sh.r<85)P+=.06;if(pen==='kafa')P+=.2;else if(pen)P=.3+(k.r-sh.r)*.008;if(pen&&pen!=='kafa')P+=(S.dif-1)*(k.s?.06:-.05);else{P+=(k.s?[.04,.13,.22]:[.2,.15,.09])[S.dif];if(!pen&&d>22)P=Math.max(P,(k.s?[.86,.93,.97]:[.97,.94,.91])[S.dif])}
 m.sv={k,dir,T,t:0,y0:k.y,ty:cl(b.y+b.vy*T,-GW,GW),h:Math.max(0,b.h+b.vh*T-10*T*T),save:R()<cl(P,.12,.98)}}
 function saveCheck(){let m=M,v=m.sv,b=m.b;if(!v)return;if(m.own){m.sv=null;return}if((b.x-v.k.x)*v.dir<0)return;m.sv=null;if(!v.save||Math.abs(b.y)>GW+.8||b.h>GH+.4)return;
-let k=v.k,sp=H(b.vx,b.vy),e=Math.sign(b.y)||1,r=R();k.y=cl(b.y,-GW,GW);k.cd=.9;m.last=k.s;b.x=k.x;m.txt='KURTARIŞ!';m.bar=1.2;
-if(sp<30&&r<.55){m.own=k;k.cd=0;k.fx=-v.dir;k.fy=0;b.h=0}else if(r<.75){b.vx=v.dir*9;b.vy=e*(GW+2.2-Math.abs(b.y))/.25;b.vh=4}else{b.vx=-v.dir*(7+R()*6);b.vy=e*(8+R()*6);b.vh=4}}
+let k=v.k,sp=H(b.vx,b.vy),e=Math.sign(b.y)||1,r=R();k.y=cl(b.y-(k.dive>0?k.dd*1.8:0),-GW,GW);k.cd=.9;m.last=k.s;b.x=k.x;m.txt='KURTARIŞ!';m.bar=1.2;
+if(sp<34&&r<.6){m.own=k;k.hold=1;k.cd=0;k.fx=-v.dir;k.fy=0;b.h=0}else if(r<.75){b.vx=v.dir*9;b.vy=e*(GW+2.2-Math.abs(b.y))/.25;b.vh=4}else{b.vx=-v.dir*(7+R()*6);b.vy=e*(8+R()*6);b.vh=4}}
 function corner(s,x,y){let m=M,e=Math.sign(x),side=Math.sign(y)||1,ok=a=>!a.off,out=t=>[9,7,6,5,8,10,3,2].map(i=>m.pl[t*11+i]).filter(ok);
 let p=[8,10].map(i=>m.pl[s*11+i]).filter(ok).find(a=>a.hy*side>0)||tk(s),spot=[[6,-3],[7,2.5],[11,0],[4,5*side],[15,-7*side]];
 for(let a of m.pl)a.vx=a.vy=a.slide=a.down=0;
@@ -221,7 +221,7 @@ if(m.thr){let T=m.thr,p=T.p,dx=T.x-p.x,dy=T.y-p.y,l=H(dx,dy);if(l>.3){let v=Math
 if(m.santra){let n=m.santra;n.t+=dt;if(m.own!==n.p)m.santra=null;else if(n.t>(n.p.s?1.3:8)&&n.es)shoot(n.p,n.es.x,n.es.y,14,.2)}
 m.clearing=0;if(m.thr?.fk&&!m.thr.pen)for(let q of m.pl){if(q.off||!q.i||q.s==m.thr.p.s)continue;let x=q.x-m.b.x,y=q.y-m.b.y,l=H(x,y);if(l>=9.5)continue;if(l<.1){x=q.s?1:-1;y=0;l=1}let v=Math.min(9.5-l,16*dt);q.x+=x/l*v;q.y+=y/l*v;q.run+=dt*14;if(l<8.8)m.clearing=1}
 for(let p of m.pl){if(m.santra){p.vx=p.vy=0;continue}if(p.dive>0)p.dive-=dt;if(p.off||m.thr&&m.thr.p==p)continue;if(m.thr?.cor||m.card?.p==p){p.vx=p.vy=0;continue}if(p.wall){p.vx=p.vy=0;if(!m.thr&&b.h<2.5&&b.vx>0&&H(p.x-b.x,p.y-b.y)<.9){b.vx*=-.3;b.vy*=.5;m.last=1;m.sv=null}continue}
- if(m.sv&&m.sv.k==p){let v=m.sv;v.t+=dt;let to=v.save?v.ty:v.y0+(v.ty-v.y0)*.4;p.y=v.y0+(to-v.y0)*cl(v.t/Math.max(.15,v.T),0,1);p.vx=p.vy=0;if(!(p.dive>0)&&(Math.abs(v.ty-v.y0)>.9||v.h>1.6)){p.dive=.8;p.dd=Math.sign(v.ty-v.y0)||1;p.dh=v.h}continue}
+ if(m.sv&&m.sv.k==p){let v=m.sv;v.t+=dt;let to=v.save?v.ty:v.y0+(v.ty-v.y0)*.4;p.y=v.y0+(to-v.y0)*cl(v.t/Math.max(.15,v.T),0,1);p.vx=p.vy=0;if(!v.dv&&v.T-v.t<=.4&&(Math.abs(v.ty-v.y0)>.9||v.h>1.6)){v.dv=1;p.dive=.8;p.dd=Math.sign(v.ty-v.y0)||1;p.dh=v.h}continue}
  if(p.dive>0&&!p.i)continue;if(p.down>0){p.down-=dt;continue}if(p.slide>0){sliding(p,dt);continue}if(!m.thr&&p.i&&p!=m.cur&&m.own&&m.own.i&&m.own.s!=p.s&&R()<dt*.6&&H(m.own.x-p.x,m.own.y-p.y)<3.5&&((m.own.x-p.x)*m.own.fx+(m.own.y-p.y)*m.own.fy<.5||R()<.05)){p.fx=(m.own.x-p.x)/3;p.fy=(m.own.y-p.y)/3;slide(p);continue}let d=p.s?-1:1,tx,ty,sp=(7.2+(p.r-75)*.045+(p.r>=93?.35:0)+(p.s?0:(m.fit-8)*.08))*(p.s?.86+S.dif*.08:1);p.cd-=dt;
  if(p==m.cur){let ix=(K.ArrowRight||K.KeyD?1:0)-(K.ArrowLeft||K.KeyA?1:0)||joy.x,iy=(K.ArrowDown||K.KeyS?1:0)-(K.ArrowUp||K.KeyW?1:0)||joy.y,l=Math.max(1,H(ix,iy));if(K.ShiftLeft||K.ShiftRight)sp*=1.35;tx=p.x+ix/l*3;ty=p.y+iy/l*3}
  else if(!p.i){let gx=-52*d,l=H(b.x-gx,b.y)||1,o=cl(l*.11,1.2,4);tx=gx+(b.x-gx)/l*o;ty=cl(b.y/l*o,-GW+.5,GW-.5);let box=b.x*d<-36&&Math.abs(b.y)<17;
@@ -236,7 +236,7 @@ for(let p of m.pl){if(m.santra){p.vx=p.vy=0;continue}if(p.dive>0)p.dive-=dt;if(p
  else{tx=cl(p.hx+b.x*.6+(m.own&&m.own.s==p.s?8*d:0),-47,47);ty=p.hy+b.y*.25}
  let x=tx-p.x,y=ty-p.y,l=H(x,y),v=Math.min(sp,l*4),k=Math.min(1,dt*8);p.vx+=((l?x/l*v:0)-p.vx)*k;p.vy+=((l?y/l*v:0)-p.vy)*k;p.x+=p.vx*dt;p.y+=p.vy*dt;if(m.thr?.fk&&p.i&&p.s!=m.thr.p.s){let x=p.x-m.b.x,y=p.y-m.b.y,l=H(x,y)||1;if(l<9){let v=Math.min(9-l,14*dt);p.x+=x/l*v;p.y+=y/l*v}}if(m.thr?.pen&&p.i){let e=Math.sign(m.b.x);if(p.x*e>34.5)p.x-=e*Math.min(14*dt,p.x*e-34.5)}let s=H(p.vx,p.vy);if(s>.5){p.fx=p.vx/s;p.fy=p.vy/s;p.run+=s*dt*1.8}
  let db=H(p.x-b.x,p.y-b.y);if(!m.thr&&!(m.hd!==null&&p.i)&&p.cd<=0&&m.own!=p&&db<(p.i?1.3:1.6)&&b.h<(p.i?2:3.2)){if(!m.own){if(H(b.vx,b.vy)>20&&R()<(p.i?.4:1-(p.r-40)/100))p.cd=.8;else{m.own=p;m.last=p.s;p.cd=p.i?0:.2}}else if(m.own.i&&m.own.s!=p.s&&R()<dt*2.5){m.own.cd=.7;m.own=p;m.last=p.s;p.cd=.3}}}
-if(m.thr)return;if(m.gk)gkPos();carpisma();kaleci(dt);ball(dt);saveCheck();header();if(m.thr)return;
+if(m.thr)return;if(m.gk)gkPos();carpisma();kaleci(dt);ball(dt);saveCheck();for(let k of[m.pl[0],m.pl[11]])if(k.hold){if(m.own!=k||Math.abs(k.x)<35.5)k.hold=0;else{b.h=k.dive>0?.8:1.5;b.vh=0}}header();if(m.thr)return;
 if(Math.abs(b.x)>52&&Math.abs(b.y)<GW&&b.h<GH){let s=b.x>0?0:1;m.sc[s]++;if(m.train){drillEnd('GOL!',2.2);m.own=null;return}m.next=1-s;let z=m.sc;m.txt='GOL! '+(m.scorer&&m.scorer.s==s?m.scorer.n:TM[s?m.o:m.my][0]);m.wait=3;m.own=null;return}
 if(Math.abs(b.x)>52.6||Math.abs(b.y)>34){m.fade=1;m.sv=m.hd=null;m.fo=()=>{if(m.train){drillEnd('AUT',.5);return}let s=1-m.last,side=Math.abs(b.y)>34,x=b.x,y=b.y;if(side){x=cl(x,-51,51);y=Math.sign(y)*33.8}else{let def=x>0?1:0;if(s!=def){corner(s,x,y);return}x=Math.sign(x)*46;y=0}
  let p=side||Math.abs(x)>47?near[s][0]:m.pl[s*11];if(!side){p.x=x;p.y=y}m.own=p;m.last=s;p.cd=-.2;Object.assign(b,{x,y,h:0,vx:0,vy:0,vh:0});if(side){m.own=null;m.thr={p,t:0,x,y};p.fx=(s?-1:1)*.6;p.fy=-Math.sign(y)*.8;p.vx=p.vy=p.slide=p.down=0;if(!s)m.cur=p;m.txt='TAÇ';m.bar=1}else{m.gk={p,s};p.cd=.6;p.vx=p.vy=0;if(!s)m.cur=p;m.txt='AUT';m.bar=1.2;gkPos()}};return}}
@@ -335,8 +335,10 @@ let th=0,cy=1.5;if(p.dive>0){let k=cl(1-p.dive/.8,0,1),top=.95+Math.min(p.dh||0,
 Object.assign(v,{dd:p.dd||1,th,cy,rc:1});let load=k<.15,bent=v.dd>0?1:0;for(let i=0;i<2;i++){let[hip,kn]=legs[i],[sh,el]=arms[i];hip.rotation.x=load?-.8:i==bent?-.6:.15;kn.rotation.x=load?1.4:i==bent?1.15:.08;sh.rotation.x=load?-.7:-3.05;sh.rotation.z=(i?1:-1)*(load?.4:.1);el.rotation.x=load?-1:-.05}}
 else if(v.rc>0){v.rc=Math.max(0,v.rc-dt*2.6);th=v.th*v.rc;cy=1.5+(v.cy-1.5)*v.rc;for(let i=0;i<2;i++){legs[i][1].rotation.x=v.rc*1.3;legs[i][0].rotation.x=-v.rc*.6;arms[i][0].rotation.x=-1.4*v.rc}}
 else for(let i=0;i<2;i++)arms[i][0].rotation.z=(i?1:-1)*.14;
+if(p.hold&&!(p.dive>0))for(let i=0;i<2;i++){let[sh,el]=arms[i];sh.rotation.x=-.85;sh.rotation.z=i?-.26:.26;el.rotation.x=-1.35}
 if(th>0){o.rotation.x=v.dd*th;o.position.y=cy-Math.cos(th)*1.5;o.position.z=p.y-v.dd*Math.sin(th);g.rotation.x=0;body.rotation.x=body.rotation.z=0}}
-D.bl.position.set(b.x,b.h+.38,b.y);D.bl.rotation.z-=b.vx*dt*2;D.bl.rotation.x+=b.vy*dt*2;
+D.bl.position.set(b.x,b.h+.38,b.y);
+let hk=m.own&&m.own.hold&&D.men.find(v=>v.p==m.own);if(hk){hk.o.updateMatrixWorld(true);let a=new T.Vector3(0,-.55,.12),z=a.clone();hk.arms[0][1].localToWorld(a);hk.arms[1][1].localToWorld(z);D.bl.position.copy(a.add(z).multiplyScalar(.5))}D.bl.rotation.z-=b.vx*dt*2;D.bl.rotation.x+=b.vy*dt*2;
 let cur=m.cur&&!m.thr?.p.s?m.cur:null;D.ring.visible=!!cur;if(cur)D.ring.position.set(cur.x,.06,cur.y);
 for(let n of D.nets){let inn=b.x*n.d>52.3&&Math.abs(b.y)<GW&&b.h<GH+.3,{base,pin,x,v,ac,idx,nr}=n,N=x.length;
 if(inn&&!n.in){let k=6+(H(b.vx,b.vy)+Math.abs(b.vh||0)*.3)*.6;for(let i=0;i<N;i++)if(!pin[i])v[i]+=k*Math.exp(-((base[i*3+1]-b.h)**2+(base[i*3+2]-b.y)**2)/2.5);n.live=4}n.in=inn;
